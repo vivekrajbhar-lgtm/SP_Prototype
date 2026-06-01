@@ -1,0 +1,368 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --card: 255 255 255;
+  --card-foreground: 15 23 42;
+  --popover: 255 255 255;
+  --popover-foreground: 15 23 42;
+  --primary: 37 99 235;
+  --primary-foreground: 255 255 255;
+  --secondary: 226 232 240;
+  --secondary-foreground: 15 23 42;
+  --muted: 226 232 240;
+  --muted-foreground: 100 116 139;
+  --accent: 34 197 94;
+  --accent-foreground: 255 255 255;
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+  --border: 226 232 240;
+  --input: 226 232 240;
+  --ring: 59 130 246;
+  --chart-1: 59 130 246;
+  --chart-2: 139 92 246;
+  --chart-3: 34 197 94;
+  --chart-4: 249 115 22;
+  --chart-5: 168 85 247;
+  --radius: 0.5rem;
+  --sidebar: 30 41 59;
+  --sidebar-foreground: 248 250 252;
+  --sidebar-primary: 59 130 246;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 226 232 240;
+  --sidebar-accent-foreground: 30 41 59;
+  --sidebar-border: 51 65 85;
+  --sidebar-ring: 59 130 246;
+}
+
+.dark {
+  --background: 15 23 42;
+  --foreground: 248 250 252;
+  --card: 30 41 59;
+  --card-foreground: 248 250 252;
+  --popover: 30 41 59;
+  --popover-foreground: 248 250 252;
+  --primary: 59 130 246;
+  --primary-foreground: 15 23 42;
+  --secondary: 51 65 85;
+  --secondary-foreground: 248 250 252;
+  --muted: 51 65 85;
+  --muted-foreground: 148 163 184;
+  --accent: 34 197 94;
+  --accent-foreground: 15 23 42;
+  --destructive: 239 68 68;
+  --destructive-foreground: 15 23 42;
+  --border: 51 65 85;
+  --input: 51 65 85;
+  --ring: 59 130 246;
+  --chart-1: 59 130 246;
+  --chart-2: 139 92 246;
+  --chart-3: 34 197 94;
+  --chart-4: 249 115 22;
+  --chart-5: 168 85 247;
+  --sidebar: 15 23 42;
+  --sidebar-foreground: 248 250 252;
+  --sidebar-primary: 59 130 246;
+  --sidebar-primary-foreground: 248 250 252;
+  --sidebar-accent: 51 65 85;
+  --sidebar-accent-foreground: 248 250 252;
+  --sidebar-border: 51 65 85;
+  --sidebar-ring: 59 130 246;
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* <CHANGE> Added smooth transitions and modern styling enhancements */
+  * {
+    @apply transition-colors duration-200;
+  }
+
+  /* Enhanced form input styling with modern appearance */
+  input,
+  textarea,
+  select {
+    @apply bg-white dark:bg-slate-700/50 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-lg transition-all duration-150;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply ring-2 ring-blue-500 ring-offset-0 dark:ring-offset-0 border-blue-500 dark:border-blue-500;
+  }
+
+  /* Smooth button transitions and modern styling */
+  button {
+    @apply transition-all duration-150;
+  }
+
+  /* Improved table styling */
+  table {
+    @apply border-collapse;
+  }
+
+  thead {
+    @apply bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700;
+  }
+
+  tbody tr {
+    @apply border-b border-slate-200 dark:border-slate-700 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50;
+  }
+}
+
+/* <CHANGE> Modern component utilities for consistent styling */
+@layer components {
+  /* Modern card styling */
+  .modern-card {
+    @apply bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all duration-200 hover:shadow-md;
+  }
+
+  /* Modern card with elevated shadow */
+  .modern-card-elevated {
+    @apply bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 transition-shadow duration-200;
+  }
+
+  /* Modern input field */
+  .modern-input {
+    @apply block w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 bg-white placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700/50 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:ring-blue-500 dark:focus:border-blue-500 transition-all duration-150;
+  }
+
+  /* Modern button styles */
+  .modern-btn {
+    @apply px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-150 inline-flex items-center justify-center gap-2;
+  }
+
+  .modern-btn-primary {
+    @apply modern-btn bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm hover:shadow-md;
+  }
+
+  .modern-btn-secondary {
+    @apply modern-btn bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600;
+  }
+
+  .modern-btn-danger {
+    @apply modern-btn bg-red-600 text-white hover:bg-red-700 active:bg-red-800;
+  }
+
+  .modern-btn-ghost {
+    @apply modern-btn text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+
+  /* Modern badge styles */
+  .modern-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply modern-badge bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300;
+  }
+
+  .badge-warning {
+    @apply modern-badge bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300;
+  }
+
+  .badge-danger {
+    @apply modern-badge bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300;
+  }
+
+  .badge-info {
+    @apply modern-badge bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300;
+  }
+
+  /* Modern section header */
+  .modern-section {
+    @apply space-y-4 p-6 modern-card;
+  }
+
+  .modern-section-title {
+    @apply text-lg font-semibold text-slate-900 dark:text-slate-100 pb-3 border-b border-slate-200 dark:border-slate-700;
+  }
+
+  /* Modern table styling */
+  .modern-table {
+    @apply w-full text-sm text-left text-slate-600 dark:text-slate-300;
+  }
+
+  .modern-table thead {
+    @apply text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300;
+  }
+
+  .modern-table th {
+    @apply px-6 py-3 font-semibold tracking-wider bg-slate-50 dark:bg-slate-800;
+  }
+
+  .modern-table td {
+    @apply px-6 py-4;
+  }
+
+  .modern-table tbody tr {
+    @apply border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50;
+  }
+
+  /* Modern form field wrapper */
+  .modern-form-field {
+    @apply space-y-2;
+  }
+
+  .modern-form-label {
+    @apply block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+
+  .modern-form-help {
+    @apply text-xs text-slate-500 dark:text-slate-400;
+  }
+
+  /* Modern modal/dialog styling */
+  .modern-modal {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4;
+  }
+
+  .modern-modal-content {
+    @apply bg-white dark:bg-slate-800 rounded-xl shadow-xl max-w-lg w-full;
+  }
+
+  .modern-modal-header {
+    @apply px-6 py-4 border-b border-slate-200 dark:border-slate-700;
+  }
+
+  .modern-modal-body {
+    @apply p-6 space-y-4;
+  }
+
+  .modern-modal-footer {
+    @apply px-6 py-4 bg-slate-50 dark:bg-slate-700/50 border-t border-slate-200 dark:border-slate-700 flex justify-end gap-3;
+  }
+
+  /* Modern page header */
+  .modern-page-header {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-700;
+  }
+
+  .modern-page-title {
+    @apply text-3xl font-bold text-slate-900 dark:text-slate-100;
+  }
+
+  /* Status indicator */
+  .status-indicator {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-active {
+    @apply bg-green-500;
+  }
+
+  .status-dot-pending {
+    @apply bg-yellow-500;
+  }
+
+  .status-dot-inactive {
+    @apply bg-slate-400;
+  }
+
+  /* Modern grid responsive */
+  .modern-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  /* Subtle gradient overlay for cards */
+  .gradient-overlay {
+    @apply relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-slate-50 before:to-transparent before:pointer-events-none dark:before:from-slate-700/20;
+  }
+}
+
+/* Modern scrollbar styling */
+@layer utilities {
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600 rounded-full hover:bg-slate-400 dark:hover:bg-slate-500;
+  }
+
+  /* Smooth focus states for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900;
+  }
+
+  /* Text truncation utilities */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Smooth animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.3s ease-out;
+  }
+}
